@@ -33,15 +33,27 @@
 	</body>
 	<script type="module">
 		let pole = ["GPU", "driver", "threads", "warps", "cores", "mtx_size", "perf", "TS"];
+		let tb = document.querySelector("tbody");
 		let resp = await fetch("data/vortex_1/exp.json");
 		let res = await resp.json();
-		let find = document.querySelector("tbody tr");
+		let tr = document.createElement('tr');
 		pole.forEach((it, i, pole) => {
 			let td = document.createElement('td');
 			td.className = "alrt";
 			td.innerHTML = res[it];
-			find.append(td);
+			tr.append(td);
 		});
+		tb.append(tr);
+		let resp2 = await fetch("data/vortex_2/exp.json");
+		let res2 = await resp2.json();
+		let tr2 = document.createElement("tr");
+		pole.forEach((it, i, pole) => {
+			let td = document.createElement('td');
+			td.className = "alrt";
+			td.innerHTML = res2[it];
+			tr2.append(td);
+		});
+		tb.append(tr2);
 		fetch("data/vortex_1/sgemm.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 		fetch("data/vortex_1/sgemmx.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 	</script>
