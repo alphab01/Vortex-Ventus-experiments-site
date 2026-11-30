@@ -11,15 +11,15 @@
 		<p>description</p>
 		<hr>
 		<p>our experiments:</p>
-		
 		</div>
 	</body>
-	<script>
+	<script type="module">
+		let resp = await fetch("data/vortex_1/exp.json");
+		let res = await resp.json();
 		let div = document.createElement('div');
 		div.className = "alrt";
-		div.innerHTML = "hello wold";
+		div.innerHTML = res.GPU;
 		document.body.append(div);
-		fetch("data/vortex_1/exp.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 		fetch("data/vortex_1/sgemm.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 		fetch("data/vortex_1/sgemmx.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 	</script>
