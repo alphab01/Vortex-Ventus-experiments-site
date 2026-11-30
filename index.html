@@ -11,12 +11,30 @@
 		<p>description</p>
 		<hr>
 		<p>our experiments:</p>
+		<table>
+			<thead>
+				<tr>
+					<th>GPU</th>
+					<th>driver</th>
+					<th>threads</th>
+					<th>warps</th>
+					<th>cores</th>
+					<th>mtx_size</th>
+					<th>perf</th>
+					<th>TS</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+				</tr>
+			</tbody>
+		</table>
 		</div>
 	</body>
 	<script type="module">
 		let resp = await fetch("data/vortex_1/exp.json");
 		let res = await resp.json();
-		let div = document.createElement('div');
+		let div = document.createElement('th');
 		div.className = "alrt";
 		div.innerHTML = res.GPU;
 		document.body.append(div);
