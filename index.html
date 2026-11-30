@@ -34,10 +34,11 @@
 	<script type="module">
 		let resp = await fetch("data/vortex_1/exp.json");
 		let res = await resp.json();
-		let div = document.createElement('th');
-		div.className = "alrt";
-		div.innerHTML = res.GPU;
-		document.body.append(div);
+		let find = document.querySelector("tbody tr")
+		let td = document.createElement('td');
+		td.className = "alrt";
+		td.innerHTML = res.GPU;
+		find.append(td);
 		fetch("data/vortex_1/sgemm.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 		fetch("data/vortex_1/sgemmx.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 	</script>
