@@ -11,72 +11,16 @@
 		<p>description</p>
 		<hr>
 		<p>our experiments:</p>
-		<table id="Tab">
-		<thead>
-		<tr>
-			<th>ID</th>
-			<th>library</th>
-			<th>date</th><th>Risc-V GPU type</th>
-			<th>description</th><th>GPU commit</th>
-			<th>Library commit</th>
-			<th>Simulator</th>
-			<th>Result</th>
-			<th>Link to repository</th>
-			<th>Info</th>
-		</tr>
-		</thead>
-		<tbody>
-			
-			<tr>
-				<td> 0 </td>
-				<td> iostream </td>
-				<td> 27.11.2026 </td>
-				<td> Nvidia GeForce RTX 5090 </td>
-				<td> test </td>
-				<td> 111 </td>
-				<td> 222 </td>
-				<td> testsim </td>
-				<td> Good </td>
-				<td> https://github.com </td>
-				<td><a href="exp0.html"> info </a></td>
-			</tr>
-			
-			<tr>
-				<td> 1 </td>
-				<td> iostream1 </td>
-				<td> 27.11.2026 </td>
-				<td> Nvidia GeForce RTX 5090 </td>
-				<td> test </td>
-				<td> 111 </td>
-				<td> 222 </td>
-				<td> testsim </td>
-				<td> Good </td>
-				<td> https://github.com </td>
-				<td><a href="exp1.html"> info </a></td>
-			</tr>
-			
-			<tr>
-				<td> 2 </td>
-				<td> iostream2 </td>
-				<td> 27.11.2026 </td>
-				<td> Nvidia GeForce RTX 5090 </td>
-				<td> test </td>
-				<td> 111 </td>
-				<td> 222 </td>
-				<td> testsim </td>
-				<td> Good </td>
-				<td> https://github.com </td>
-				<td><a href="exp2.html"> info </a></td>
-			</tr>
-			
-		</tbody>
-		</table>
-		<a href="/info">info</a>
+		
 		</div>
 	</body>
 	<script>
-		fetch("data/vortex_1/exp.json").then(Response => Response.text()).then(ResponseText => console.log(ResponseText));
-		fetch("data/vortex_1/sgemm.json").then(Response => Response.text()).then(ResponseText => console.log(ResponseText));
-		fetch("data/vortex_1/sgemmx.json").then(Response => Response.text()).then(ResponseText => console.log(ResponseText));
+		let div = document.createElement('div');
+		div.className = "alrt";
+		div.innerHTML = "hello wold";
+		document.body.append(div);
+		fetch("data/vortex_1/exp.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
+		fetch("data/vortex_1/sgemm.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
+		fetch("data/vortex_1/sgemmx.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 	</script>
 </html>

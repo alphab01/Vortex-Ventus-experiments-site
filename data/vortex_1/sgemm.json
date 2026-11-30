@@ -2,6 +2,6 @@
   "loads": 4259840,
   "stores": 16384,
   "cycles": 5987020,
-  "instructions": 494480,
+  "instructions": 2494480,
   "IPC": 0.417
 }
