@@ -39,6 +39,11 @@
 		td.className = "alrt";
 		td.innerHTML = res.GPU;
 		find.append(td);
+		let find2 = document.querySelector("tbody tr")
+		let td2 = document.createElement('td');
+		td2.className = "alrt";
+		td2.innerHTML = res.driver;
+		find.append(td2);
 		fetch("data/vortex_1/sgemm.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 		fetch("data/vortex_1/sgemmx.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 	</script>
