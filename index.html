@@ -32,41 +32,16 @@
 		</div>
 	</body>
 	<script type="module">
+		let pole = ["GPU", "driver", "threads", "warps", "cores", "mtx_size", "perf", "TS"];
 		let resp = await fetch("data/vortex_1/exp.json");
 		let res = await resp.json();
 		let find = document.querySelector("tbody tr");
-		let td = document.createElement('td');
-		td.className = "alrt";
-		td.innerHTML = res.GPU;
-		find.append(td);
-		let td2 = document.createElement('td');
-		td2.className = "alrt";
-		td2.innerHTML = res.driver;
-		find.append(td2);
-		let td3 = document.createElement('td');
-		td3.className = "alrt";
-		td3.innerHTML = res.threads;
-		find.append(td3);
-		let td4 = document.createElement('td');
-		td4.className = "alrt";
-		td4.innerHTML = res.warps;
-		find.append(td4);
-		let td5 = document.createElement('td');
-		td5.className = "alrt";
-		td5.innerHTML = res.cores;
-		find.append(td5);
-		let td6 = document.createElement('td');
-		td6.className = "alrt";
-		td6.innerHTML = res.mtx_size;
-		find.append(td6);
-		let td7 = document.createElement('td');
-		td7.className = "alrt";
-		td7.innerHTML = res.perf;
-		find.append(td7);
-		let td8 = document.createElement('td');
-		td8.className = "alrt";
-		td8.innerHTML = res.TS;
-		find.append(td8);
+		pole.forEach((it, i, pole) => {
+			let td = document.createElement('td');
+			td.className = "alrt";
+			td.innerHTML = res[it];
+			find.append(td);
+		});
 		fetch("data/vortex_1/sgemm.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 		fetch("data/vortex_1/sgemmx.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
 	</script>
