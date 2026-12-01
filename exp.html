@@ -7,5 +7,7 @@
 </body>
 <script type="module">
   const ur = new URL(window.location.href);
-  console.log(ur.searchParams.get('p'))
+  let resp = await fetch("data/" + ur.searchParams.get('p') + "/izm1.json");
+  let res = await resp.json();
+  console.log(res.loads);
 </script>
