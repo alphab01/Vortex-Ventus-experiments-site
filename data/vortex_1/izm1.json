@@ -1,4 +1,5 @@
 {
+  "tp": "sgemm",
   "loads": 4259840,
   "stores": 16384,
   "cycles": 5987020,
