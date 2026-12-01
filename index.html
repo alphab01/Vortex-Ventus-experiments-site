@@ -22,6 +22,7 @@
 					<th>mtx_size</th>
 					<th>perf</th>
 					<th>TS</th>
+					<th>Link</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -46,6 +47,12 @@
 					td.innerHTML = res[it];
 					tr.append(td);
 				});
+				let td2 = document.createElement('td');
+				let td = document.createElement('a');
+				td.textContent = "link";
+				td.href = "data/" + it + "/index.html";
+				td2.append(td);
+				tr.append(td2);
 				tb.append(tr);
 			}
 		fetch("data/vortex_1/sgemm.json").then(Response => Response.json()).then(ResponseText => console.log(ResponseText));
