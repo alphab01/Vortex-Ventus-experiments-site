@@ -6,10 +6,10 @@
 </body>
 <script type="module">
   const ur = new URL(window.location.href);
-  let p = document.createElement('p');
-  p.textContent = ur.searchParams.get('p');
-  let b = document.querySelector('body');
-  b.append(p);
-  let resp = await fetch("data/" + ur.searchParams.get('p') + "/izm1.json");
+  let resp = await fetch("data/" + ur.searchParams.get('p') + "/exp.json");
   let res = await resp.json();
+  let b = document.querySelector('body');
+  let p = document.createElement('p');
+  p.textContent = res.files[0];
+  b.append(p);
 </script>
