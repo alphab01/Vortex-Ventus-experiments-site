@@ -6,12 +6,12 @@
 </body>
 <script type="module">
   const ur = new URL(window.location.href);
-  let resp = await fetch("data/" + ur.searchParams.get('p') + "/exp.json");
+  let resp = await fetch("./data/" + ur.searchParams.get('p') + "/exp.json");
   let res = await resp.json();
   for (let i = 0; i < res.files.length; i++ ) {
     let b = document.querySelector('body');
     let p = document.createElement('p');
-    let resp2 = await fetch("data/" + ur.searchParams.get('p') + "/" + res.files[i]);
+    let resp2 = await fetch("./data/" + ur.searchParams.get('p') + "/" + res.files[i]);
     let res2 = await resp2.json();
     p.textContent = res2.loads;
     b.append(p);
