@@ -5,7 +5,7 @@
 <body>
   <hr class="a">
   <hr class="b">
-  <div class="container"><div>kirill</div><div>petrov</div><div>kirill</div><div>petrov</div></div>
+  <div class="container"></div>
 </body>
 <script type="module">
   const ur = new URL(window.location.href);
@@ -22,5 +22,16 @@
     let res2 = await resp2.json();
     p.textContent = res2.loads;
     b.append(p);
+  }
+  let resp3 = await fetch("./data/" + ur.searchParams.get('p') + "/exp.json")
+  let res3 = await resp3.json();
+  for (const [i, it] of Object.entries(res3)) {
+    if (i == "files") {
+      continue;
+    }
+    let cont = document.querySelector('div.container');
+    let p3 = document.createElement('p');
+    p3.textContent = i;
+    cont.append(p3);
   }
 </script>
