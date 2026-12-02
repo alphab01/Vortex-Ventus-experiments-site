@@ -30,8 +30,11 @@
       continue;
     }
     let cont = document.querySelector('div.container');
-    let p3 = document.createElement('p');
+    let p3 = document.createElement("h4");
     p3.textContent = i;
+    let p4 = document.createElement("h6");
+    p4.textContent = it;
+    p3.append(p4);
     cont.append(p3);
   }
 </script>
