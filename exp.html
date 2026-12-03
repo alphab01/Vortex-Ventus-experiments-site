@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <head>
   <style>.container {display: grid; grid-template-columns: repeat(3, 150px); grid-template-rows: repeat(3, 1fr);}
-    h3 { border: 1px solid black};
-    .aaa {display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: repeat(3, auto);}
+    h3 { border: 1px solid black}
+    .aaa {display: grid; grid-template-columns: repeat(3, 150px); grid-template-rows: repeat(3, lfr);}
   </style>
 </head>
 <body>
@@ -56,9 +56,9 @@
     aaa.append(paa);
   }
   for (const i of res.files) {
-    let respv = await fetch("./data/" + ur.searchParams.get('p') + "/" + res.files[i] + ".json");
+    let respv = await fetch("./data/" + ur.searchParams.get('p') + "/" + i + ".json");
     let resv = await respv.json();
-    for (const [j, it] of resv) {
+    for (const [j, it] of Object.entries(resv)) {
       let pv = document.createElement('h3');
       pv.textContent = it;
       aaa.append(pv);
