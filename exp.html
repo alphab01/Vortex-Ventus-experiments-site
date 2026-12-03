@@ -2,7 +2,7 @@
 <head>
   <style>.container {display: grid; grid-template-columns: repeat(3, 150px); grid-template-rows: repeat(3, 1fr);}
     h3 { border: 1px solid black};
-    .aaa {display: grid; grid-template-columns: repeat(3, 150px); grid-template-rows: repeat(3, 1fr);}
+    .aaa {display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: repeat(3, auto);}
   </style>
 </head>
 <body>
@@ -54,5 +54,14 @@
     let paa = document.createElement('h3');
     paa.textContent = i;
     aaa.append(paa);
+  }
+  for (const i of res.files) {
+    let respv = await fetch("./data/" + ur.searchParams.get('p') + "/" + res.files[i] + ".json");
+    let resv = await respv.json();
+    for (const [j, it] of resv) {
+      let pv = document.createElement('h3');
+      pv.textContent = it;
+      aaa.append(pv);
+    }
   }
 </script>
