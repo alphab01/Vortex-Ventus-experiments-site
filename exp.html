@@ -14,6 +14,7 @@
   <h1>Results:</h1>
   <div class="aaa"></div>
   <hr>
+  <div class="l"></div>
 </body>
 <script type="module">
   const ur = new URL(window.location.href);
@@ -77,4 +78,9 @@
       aaa.append(add2);
     }
   }
+  let l = document.querySelector('div.l');
+  let aa = document.createElement('a');
+  aa.textContent = "back";
+  aa.href = "index.html";
+  l.append(aa);
 </script>
