@@ -2,7 +2,7 @@
 <head>
   <style>.container {display: grid; grid-template-columns: repeat(3, 150px); grid-template-rows: repeat(3, 1fr);}
     h3 { border: 1px solid black}
-    .aaa {display: grid; grid-template-columns: repeat(3, 150px); grid-template-rows: repeat(3, lfr);}
+    .aaa {display: grid; grid-template-columns: repeat(3, 150px); grid-template-rows: repeat(3, 1fr);}
   </style>
 </head>
 <body>
@@ -11,6 +11,7 @@
   <!--<hr class="b">-->
   <div class="container"></div>
   <hr>
+  <h1>Results:</h1>
   <div class="aaa"></div>
   <hr>
 </body>
@@ -55,13 +56,25 @@
     paa.textContent = i;
     aaa.append(paa);
   }
-  for (const i of res.files) {
-    let respv = await fetch("./data/" + ur.searchParams.get('p') + "/" + i + ".json");
-    let resv = await respv.json();
-    for (const [j, it] of Object.entries(resv)) {
-      let pv = document.createElement('h3');
-      pv.textContent = it;
-      aaa.append(pv);
+  const a = [];
+  for (const f of res.files) {
+    let respv = await fetch('./data/' + ur.searchParams.get('p') + "/" + f + ".json");
+    a.push(await respv.json());
+  }
+  const metrx = new Set();
+  for (const f of a) {
+    for (const s of Object.keys(f)) {
+      metrx.add(s);
+    }
+  }
+  for (const mtx of metrx) {
+    let add = document.createElement('h3');
+    add.textContent = mtx;
+    aaa.append(add);
+    for (const f of a) {
+      let add2 = document.createElement('h3');
+      add2.textContent = f[mtx];
+      aaa.append(add2);
     }
   }
 </script>
